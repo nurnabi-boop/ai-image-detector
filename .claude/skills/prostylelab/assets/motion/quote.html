@@ -1,0 +1,33 @@
+<!doctype html>
+<!-- ProStyleLab: full-screen quote card. Words build one by one, one accent phrase.
+     python3 scripts/render_motion.py assets/motion/quote.html quote.mp4 -->
+<html><head><meta charset="utf-8"><meta name="prostylelab-duration" content="5">
+<style>
+  :root{--bg:#141414;--paper:#F4F1EC;--accent:#E5141F;--ease:cubic-bezier(.16,1,.3,1)}
+  html,body{margin:0;width:1080px;height:1920px;background:var(--bg);overflow:hidden;font-family:Poppins,Inter,sans-serif}
+  .q{position:absolute;left:96px;right:96px;top:640px;color:var(--paper);font-size:72px;line-height:1.12;font-weight:300;letter-spacing:-.015em}
+  .q span{display:inline-block;opacity:0;transform:translateY(24px);filter:blur(8px);animation:w .55s var(--ease) forwards}
+  .q b{font-weight:600;color:var(--accent)}
+  .mark{position:absolute;left:92px;top:500px;font-family:Georgia,serif;font-size:180px;color:var(--accent);opacity:0;animation:w .6s var(--ease) .1s forwards}
+  .by{position:absolute;left:96px;top:1240px;color:#8A847B;font-size:30px;letter-spacing:.08em;opacity:0;animation:w .6s var(--ease) 2.6s forwards}
+  .rule{position:absolute;left:96px;top:1215px;height:3px;width:0;background:var(--accent);animation:r .7s var(--ease) 2.4s forwards}
+  @keyframes w{to{opacity:1;transform:none;filter:none}} @keyframes r{to{width:120px}}
+</style></head><body>
+<div class="mark">&ldquo;</div>
+<div class="q" id="q"></div>
+<div class="rule"></div><div class="by">YOUR NAME &middot; 2026</div>
+<script>
+  // Edit the quote. Wrap the accent phrase in *stars*.
+  const QUOTE = "The best edits are *felt* before they are seen.";
+  const el = document.getElementById('q'); let i = 0;
+  QUOTE.split(/(\*[^*]+\*)/).forEach(part => {
+    const hero = part.startsWith('*');
+    part.replace(/\*/g,'').split(' ').filter(Boolean).forEach(word => {
+      const s = document.createElement('span');
+      s.innerHTML = hero ? `<b>${word}</b>` : word;
+      s.style.animationDelay = (0.35 + i++ * 0.14) + 's';
+      el.append(s, ' ');
+    });
+  });
+</script>
+</body></html>

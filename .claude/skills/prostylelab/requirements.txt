@@ -1,0 +1,6 @@
+numpy
+pillow
+opencv-python-headless
+faster-whisper==1.2.1
+av<16  # newer PyAV breaks faster-whisper 1.2.1
+playwright==1.63.0
