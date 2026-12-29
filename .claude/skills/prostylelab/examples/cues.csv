@@ -1,0 +1,5 @@
+time,file,gain_db,fade_ms,note
+0.00,sounds/whoosh_soft.wav,-18,25,opening push-in
+0.60,sounds/pluck_short.wav,-17,20,name label lands
+2.35,sounds/whip.wav,-14,20,whip into the talk
+9.80,sounds/sub_hit.wav,-10,20,hero number on screen

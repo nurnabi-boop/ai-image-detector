@@ -1,0 +1,60 @@
+{
+ "size": "1080x1920",
+ "fps": 30,
+ "out": "final.mp4",
+ "clips": [
+  {
+   "src": "clips/hook.mp4",
+   "in": 0.4,
+   "out": 2.6,
+   "move": "push",
+   "transition": "whip",
+   "tdur": 0.25
+  },
+  {
+   "src": "clips/talk.mp4",
+   "in": 3.0,
+   "out": 9.5,
+   "x": 0.45,
+   "transition": "cut"
+  },
+  {
+   "src": "clips/broll_city.mp4",
+   "in": 1.0,
+   "out": 3.0,
+   "speed": 0.8,
+   "move": "drift",
+   "mute": true,
+   "transition": "dip",
+   "tdur": 0.3
+  },
+  {
+   "src": "clips/talk.mp4",
+   "in": 12.0,
+   "out": 18.0,
+   "x": 0.45
+  }
+ ],
+ "overlays": [
+  {
+   "src": "motion/name.mov",
+   "start": 0.6
+  }
+ ],
+ "lut": "grade.cube",
+ "lut_mix": 0.75,
+ "captions": {
+  "words": "work/words.cut.json",
+  "style": "premium",
+  "accent": "#E5141F"
+ },
+ "music": {
+  "src": "music/track.mp3",
+  "start": 12.0,
+  "gain_db": -18,
+  "duck": true,
+  "fade_out": 1.5
+ },
+ "sfx": "cues.csv",
+ "master": true
+}

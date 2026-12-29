@@ -1,0 +1,20 @@
+<!doctype html>
+<!-- ProStyleLab: name label / lower third. Render with --alpha and lay it over footage.
+     python3 scripts/render_motion.py assets/motion/lower-third.html name.mov --alpha -->
+<html><head><meta charset="utf-8"><meta name="prostylelab-duration" content="4">
+<style>
+  :root{--accent:#E5141F;--ink:#141414;--paper:#F4F1EC;--ease:cubic-bezier(.16,1,.3,1);--io:cubic-bezier(.83,0,.17,1)}
+  html,body{margin:0;width:1080px;height:1920px;background:transparent;font-family:Poppins,Inter,sans-serif;overflow:hidden}
+  .tag{position:absolute;left:84px;top:1270px;display:flex;align-items:stretch;gap:0}
+  .bar{width:8px;background:var(--accent);transform:scaleY(0);transform-origin:bottom;
+       animation:grow .45s var(--io) .1s forwards, shrink .35s var(--io) 3.4s forwards}
+  .box{background:var(--paper);padding:20px 30px 22px;clip-path:inset(0 100% 0 0);
+       animation:open .6s var(--io) .35s forwards, close .4s var(--io) 3.2s forwards}
+  .name{font-size:46px;font-weight:600;color:var(--ink);letter-spacing:-.01em}
+  .role{font-size:28px;font-weight:400;color:#6B655D;margin-top:2px;opacity:0;animation:fade .5s var(--ease) .75s forwards}
+  @keyframes grow{to{transform:scaleY(1)}} @keyframes shrink{from{transform:scaleY(1)}to{transform:scaleY(0)}}
+  @keyframes open{to{clip-path:inset(0 0 0 0)}} @keyframes close{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(0 100% 0 0)}}
+  @keyframes fade{to{opacity:1}}
+</style></head><body>
+<div class="tag"><div class="bar"></div><div class="box"><div class="name">Your Name</div><div class="role">Founder, Your Company</div></div></div>
+</body></html>
